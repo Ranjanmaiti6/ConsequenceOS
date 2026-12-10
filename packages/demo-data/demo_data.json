@@ -1,0 +1,299 @@
+{
+  "organizations": [
+    {
+      "id": "org_novacommerce",
+      "name": "NovaCommerce",
+      "slug": "novacommerce",
+      "industry": "Digital Retail & E-Commerce",
+      "description": "Synthetic demonstration enterprise with 16 interconnected systems across 5 organizational districts.",
+      "is_demo": true,
+      "provenance": "synthetic_demo",
+      "departments": [
+        { "id": "dept_nc_cx", "organization_id": "org_novacommerce", "name": "Customer Experience", "description": "Web storefront, CRM, and customer care touchpoints.", "color_hex": "#06B6D4", "provenance": "synthetic_demo" },
+        { "id": "dept_nc_commerce", "organization_id": "org_novacommerce", "name": "Core Commerce", "description": "Order processing, payments, and live inventory.", "color_hex": "#8B5CF6", "provenance": "synthetic_demo" },
+        { "id": "dept_nc_ops", "organization_id": "org_novacommerce", "name": "Operations", "description": "Warehouse fulfillment and last-mile delivery.", "color_hex": "#10B981", "provenance": "synthetic_demo" },
+        { "id": "dept_nc_bi", "organization_id": "org_novacommerce", "name": "Business Intelligence", "description": "Campaign automation and telemetry analytics.", "color_hex": "#F59E0B", "provenance": "synthetic_demo" },
+        { "id": "dept_nc_infra", "organization_id": "org_novacommerce", "name": "Infrastructure", "description": "API routing, identity, databases, and messaging.", "color_hex": "#3B82F6", "provenance": "synthetic_demo" }
+      ],
+      "systems": [
+        { "id": "sys_nc_storefront", "organization_id": "org_novacommerce", "department_id": "dept_nc_cx", "name": "Storefront", "description": "Primary customer web & mobile shopping application.", "category": "application", "criticality": "critical", "operational_status": "healthy", "max_capacity": 12000, "current_workload": 4200, "monthly_cost": 8500, "recovery_time_sec": 180, "metadata": { "tier": "edge", "sla": "99.95%" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_apigw", "organization_id": "org_novacommerce", "department_id": "dept_nc_infra", "name": "API Gateway", "description": "Central ingress router, rate limiter, and TLS termination.", "category": "api", "criticality": "critical", "operational_status": "healthy", "max_capacity": 15000, "current_workload": 5200, "monthly_cost": 4200, "recovery_time_sec": 90, "metadata": { "rps_limit": 15000 }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_auth", "organization_id": "org_novacommerce", "department_id": "dept_nc_infra", "name": "Authentication", "description": "OAuth2/OIDC identity provider and session token issuer.", "category": "auth", "criticality": "critical", "operational_status": "healthy", "max_capacity": 10000, "current_workload": 3800, "monthly_cost": 3100, "recovery_time_sec": 120, "metadata": { "protocol": "OIDC" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_custdb", "organization_id": "org_novacommerce", "department_id": "dept_nc_infra", "name": "Customer Database", "description": "Primary PostgreSQL cluster storing profiles and addresses.", "category": "database", "criticality": "critical", "operational_status": "healthy", "max_capacity": 9500, "current_workload": 3600, "monthly_cost": 6800, "recovery_time_sec": 300, "metadata": { "engine": "PostgreSQL 16" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_orders", "organization_id": "org_novacommerce", "department_id": "dept_nc_commerce", "name": "Order Management", "description": "Orchestrates cart checkout, order state, and fulfillment triggers.", "category": "application", "criticality": "critical", "operational_status": "healthy", "max_capacity": 7000, "current_workload": 2900, "monthly_cost": 5400, "recovery_time_sec": 180, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_payment", "organization_id": "org_novacommerce", "department_id": "dept_nc_commerce", "name": "Payment Gateway", "description": "External card tokenization, settlement, and fraud check rail.", "category": "external", "criticality": "critical", "operational_status": "healthy", "max_capacity": 8000, "current_workload": 2400, "monthly_cost": 4900, "recovery_time_sec": 240, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_inventory", "organization_id": "org_novacommerce", "department_id": "dept_nc_commerce", "name": "Inventory Management", "description": "Real-time SKU stock reservation and ledger.", "category": "application", "criticality": "high", "operational_status": "healthy", "max_capacity": 6500, "current_workload": 2600, "monthly_cost": 3600, "recovery_time_sec": 150, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_warehouse", "organization_id": "org_novacommerce", "department_id": "dept_nc_ops", "name": "Warehouse Management", "description": "Pick-pack-ship routing across regional fulfillment centers.", "category": "application", "criticality": "high", "operational_status": "healthy", "max_capacity": 5000, "current_workload": 1900, "monthly_cost": 4100, "recovery_time_sec": 240, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_delivery", "organization_id": "org_novacommerce", "department_id": "dept_nc_ops", "name": "Delivery Management", "description": "Carrier dispatch, shipping labels, and tracking webhooks.", "category": "workflow", "criticality": "medium", "operational_status": "healthy", "max_capacity": 4500, "current_workload": 1400, "monthly_cost": 2800, "recovery_time_sec": 180, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_crm", "organization_id": "org_novacommerce", "department_id": "dept_nc_cx", "name": "CRM", "description": "Customer lifecycle hub synchronizing accounts, loyalty, and support context.", "category": "application", "criticality": "high", "operational_status": "healthy", "max_capacity": 5000, "current_workload": 2100, "monthly_cost": 6200, "recovery_time_sec": 180, "metadata": { "vendor": "LegacyCRM" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_support", "organization_id": "org_novacommerce", "department_id": "dept_nc_cx", "name": "Customer Support", "description": "Ticketing desk, refund workflows, and live agent console.", "category": "application", "criticality": "medium", "operational_status": "healthy", "max_capacity": 4000, "current_workload": 1500, "monthly_cost": 3200, "recovery_time_sec": 120, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_marketing", "organization_id": "org_novacommerce", "department_id": "dept_nc_bi", "name": "Marketing Automation", "description": "Segmented campaign triggers, abandoned cart journeys, and promos.", "category": "workflow", "criticality": "medium", "operational_status": "healthy", "max_capacity": 5500, "current_workload": 1700, "monthly_cost": 2900, "recovery_time_sec": 120, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_email", "organization_id": "org_novacommerce", "department_id": "dept_nc_infra", "name": "Email Service", "description": "Transactional receipts, password resets, and campaign delivery SMTP.", "category": "external", "criticality": "medium", "operational_status": "healthy", "max_capacity": 9000, "current_workload": 2200, "monthly_cost": 1400, "recovery_time_sec": 90, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_analytics", "organization_id": "org_novacommerce", "department_id": "dept_nc_bi", "name": "Analytics", "description": "Streaming warehouse aggregating conversion, cohort, and ops metrics.", "category": "database", "criticality": "medium", "operational_status": "healthy", "max_capacity": 8500, "current_workload": 3100, "monthly_cost": 4600, "recovery_time_sec": 240, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_notify", "organization_id": "org_novacommerce", "department_id": "dept_nc_infra", "name": "Notification Service", "description": "Unified push, SMS, and email dispatch router.", "category": "api", "criticality": "medium", "operational_status": "healthy", "max_capacity": 8000, "current_workload": 2100, "monthly_cost": 1900, "recovery_time_sec": 90, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_nc_crm_next", "organization_id": "org_novacommerce", "department_id": "dept_nc_cx", "name": "CRM Cloud Replacement", "description": "Pre-provisioned standby next-gen CRM tenant for phased migration.", "category": "external", "criticality": "medium", "operational_status": "healthy", "max_capacity": 7500, "current_workload": 400, "monthly_cost": 4800, "recovery_time_sec": 90, "metadata": { "role": "migration_target" }, "provenance": "synthetic_demo", "confirmed": true }
+      ],
+      "dependencies": [
+        { "id": "dep_nc_01", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_apigw", "target_system_id": "sys_nc_storefront", "dependency_type": "traffic_routing", "required": true, "strength": 0.95, "propagation_delay_sec": 5, "fallback_system_id": null, "capacity_limit": 14000, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_02", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_auth", "target_system_id": "sys_nc_storefront", "dependency_type": "auth_gate", "required": true, "strength": 0.9, "propagation_delay_sec": 10, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_03", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_custdb", "target_system_id": "sys_nc_auth", "dependency_type": "data_replication", "required": true, "strength": 0.92, "propagation_delay_sec": 8, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_04", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_storefront", "target_system_id": "sys_nc_orders", "dependency_type": "traffic_routing", "required": true, "strength": 0.92, "propagation_delay_sec": 10, "fallback_system_id": null, "capacity_limit": 6800, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_05", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_payment", "target_system_id": "sys_nc_orders", "dependency_type": "payment_rail", "required": true, "strength": 0.95, "propagation_delay_sec": 12, "fallback_system_id": null, "capacity_limit": 7500, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_06", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_inventory", "target_system_id": "sys_nc_orders", "dependency_type": "synchronous_api", "required": true, "strength": 0.85, "propagation_delay_sec": 12, "fallback_system_id": null, "capacity_limit": 6200, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_07", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_orders", "target_system_id": "sys_nc_warehouse", "dependency_type": "synchronous_api", "required": true, "strength": 0.85, "propagation_delay_sec": 20, "fallback_system_id": null, "capacity_limit": 4800, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_08", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_warehouse", "target_system_id": "sys_nc_delivery", "dependency_type": "asynchronous_event", "required": true, "strength": 0.8, "propagation_delay_sec": 30, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_09", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_custdb", "target_system_id": "sys_nc_crm", "dependency_type": "data_replication", "required": true, "strength": 0.9, "propagation_delay_sec": 15, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_10", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_crm", "target_system_id": "sys_nc_support", "dependency_type": "synchronous_api", "required": true, "strength": 0.88, "propagation_delay_sec": 15, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_11", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_crm", "target_system_id": "sys_nc_marketing", "dependency_type": "synchronous_api", "required": true, "strength": 0.82, "propagation_delay_sec": 25, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_12", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_crm", "target_system_id": "sys_nc_storefront", "dependency_type": "synchronous_api", "required": false, "strength": 0.45, "propagation_delay_sec": 15, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_13", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_marketing", "target_system_id": "sys_nc_notify", "dependency_type": "asynchronous_event", "required": false, "strength": 0.55, "propagation_delay_sec": 20, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_14", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_email", "target_system_id": "sys_nc_notify", "dependency_type": "synchronous_api", "required": true, "strength": 0.85, "propagation_delay_sec": 10, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_15", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_crm", "target_system_id": "sys_nc_analytics", "dependency_type": "batch_sync", "required": false, "strength": 0.62, "propagation_delay_sec": 40, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_16", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_orders", "target_system_id": "sys_nc_analytics", "dependency_type": "asynchronous_event", "required": false, "strength": 0.5, "propagation_delay_sec": 35, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_17", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_support", "target_system_id": "sys_nc_notify", "dependency_type": "synchronous_api", "required": true, "strength": 0.72, "propagation_delay_sec": 20, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_nc_18", "organization_id": "org_novacommerce", "source_system_id": "sys_nc_orders", "target_system_id": "sys_nc_notify", "dependency_type": "asynchronous_event", "required": false, "strength": 0.5, "propagation_delay_sec": 15, "fallback_system_id": "sys_nc_email", "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true }
+      ],
+      "workflows": [
+        { "id": "wf_nc_checkout", "organization_id": "org_novacommerce", "name": "End-to-End Customer Checkout", "description": "Browse, authenticate, reserve stock, pay, and confirm order.", "criticality": "critical", "step_system_ids": ["sys_nc_apigw", "sys_nc_auth", "sys_nc_storefront", "sys_nc_inventory", "sys_nc_payment", "sys_nc_orders"], "revenue_impact_per_hour": 42000, "provenance": "synthetic_demo" },
+        { "id": "wf_nc_support", "organization_id": "org_novacommerce", "name": "Customer Support & Refund Resolution", "description": "Lookup customer account in CRM, process ticket, notify customer.", "criticality": "high", "step_system_ids": ["sys_nc_crm", "sys_nc_support", "sys_nc_notify"], "revenue_impact_per_hour": 6800, "provenance": "synthetic_demo" },
+        { "id": "wf_nc_retention", "organization_id": "org_novacommerce", "name": "Automated Retention & Lifecycle Campaigns", "description": "Sync customer segments from CRM to marketing triggers and email delivery.", "criticality": "medium", "step_system_ids": ["sys_nc_crm", "sys_nc_marketing", "sys_nc_notify", "sys_nc_email"], "revenue_impact_per_hour": 5200, "provenance": "synthetic_demo" },
+        { "id": "wf_nc_fulfillment", "organization_id": "org_novacommerce", "name": "Warehouse Pick & Carrier Dispatch", "description": "Order handoff to warehouse and shipping carrier dispatch.", "criticality": "high", "step_system_ids": ["sys_nc_orders", "sys_nc_warehouse", "sys_nc_delivery"], "revenue_impact_per_hour": 14500, "provenance": "synthetic_demo" }
+      ],
+      "demo_scenarios": [
+        {
+          "id": "demo_a_crm_removal",
+          "title": "Demo A — CRM Removal",
+          "description": "Simulate immediate removal of Legacy CRM and trace cascading effects across Customer Support, Marketing Automation, Storefront personalization, Analytics, and Notification Service.",
+          "command": {
+            "action_type": "remove_service",
+            "target_system_ids": ["sys_nc_crm"],
+            "assumptions": ["No automated CRM fallback configured in baseline model."]
+          }
+        },
+        {
+          "id": "demo_b_demand_surge",
+          "title": "Demo B — 300% Demand Surge",
+          "description": "Simulate a 300% increase above baseline traffic (4.0x load) entering Storefront & API Gateway to reveal downstream commerce & warehouse bottlenecks.",
+          "command": {
+            "action_type": "increase_workload",
+            "target_system_ids": ["sys_nc_storefront"],
+            "workload_multiplier": 4.0,
+            "assumptions": ["Models +300% peak promotional traffic (4.0x baseline) across synchronous commerce paths."]
+          }
+        },
+        {
+          "id": "demo_c_intelligent_migration",
+          "title": "Demo C — Intelligent CRM Migration",
+          "description": "Compare immediate CRM removal against phased migration to CRM Cloud Replacement.",
+          "command": {
+            "action_type": "phased_migration",
+            "target_system_ids": ["sys_nc_crm"],
+            "replacement_system_id": "sys_nc_crm_next",
+            "migration_phase_sec": 45.0,
+            "assumptions": ["Warms CRM Cloud Replacement before cutting over dependent services."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "org_aerogrid",
+      "name": "AeroGrid Logistics",
+      "slug": "aerogrid-logistics",
+      "industry": "Autonomous Freight & Fleet Telemetry",
+      "description": "Secondary synthetic demonstration organization proving multi-tenant ecosystem independence.",
+      "is_demo": true,
+      "provenance": "synthetic_demo",
+      "departments": [
+        { "id": "dept_ag_telemetry", "organization_id": "org_aerogrid", "name": "Fleet Telemetry", "description": "Live vehicle GPS and sensor ingestion.", "color_hex": "#06B6D4", "provenance": "synthetic_demo" },
+        { "id": "dept_ag_dispatch", "organization_id": "org_aerogrid", "name": "Dispatch Core", "description": "Route optimization and dock scheduling.", "color_hex": "#10B981", "provenance": "synthetic_demo" },
+        { "id": "dept_ag_cloud", "organization_id": "org_aerogrid", "name": "Cloud Backbone", "description": "Message broker, identity, and spatial store.", "color_hex": "#8B5CF6", "provenance": "synthetic_demo" }
+      ],
+      "systems": [
+        { "id": "sys_ag_ingest", "organization_id": "org_aerogrid", "department_id": "dept_ag_telemetry", "name": "Telemetry Ingest API", "description": "High-throughput MQTT/HTTP gateway for fleet sensors.", "category": "api", "criticality": "critical", "operational_status": "healthy", "max_capacity": 14000, "current_workload": 4800, "monthly_cost": 3900, "recovery_time_sec": 90, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_broker", "organization_id": "org_aerogrid", "department_id": "dept_ag_cloud", "name": "Event Stream Broker", "description": "Distributed Kafka backbone buffering telemetry streams.", "category": "infrastructure", "criticality": "critical", "operational_status": "healthy", "max_capacity": 18000, "current_workload": 5200, "monthly_cost": 5100, "recovery_time_sec": 150, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_spatialdb", "organization_id": "org_aerogrid", "department_id": "dept_ag_cloud", "name": "Geospatial Store", "description": "PostGIS database storing live corridor states.", "category": "database", "criticality": "high", "operational_status": "healthy", "max_capacity": 9000, "current_workload": 3300, "monthly_cost": 4200, "recovery_time_sec": 210, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_router", "organization_id": "org_aerogrid", "department_id": "dept_ag_dispatch", "name": "Route Optimizer", "description": "Computes dynamic corridor assignments for freight fleets.", "category": "application", "criticality": "critical", "operational_status": "healthy", "max_capacity": 6500, "current_workload": 2400, "monthly_cost": 4700, "recovery_time_sec": 150, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_dock", "organization_id": "org_aerogrid", "department_id": "dept_ag_dispatch", "name": "Dock Scheduler", "description": "Coordinates bay reservations across distribution hubs.", "category": "workflow", "criticality": "high", "operational_status": "healthy", "max_capacity": 5000, "current_workload": 1800, "monthly_cost": 2600, "recovery_time_sec": 120, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_sso", "organization_id": "org_aerogrid", "department_id": "dept_ag_cloud", "name": "Fleet SSO", "description": "Zero-trust hardware identity for drivers and dispatchers.", "category": "auth", "criticality": "critical", "operational_status": "healthy", "max_capacity": 8000, "current_workload": 2100, "monthly_cost": 2200, "recovery_time_sec": 90, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_weather", "organization_id": "org_aerogrid", "department_id": "dept_ag_telemetry", "name": "Weather Feed Provider", "description": "External severe weather hazard feed.", "category": "external", "criticality": "medium", "operational_status": "healthy", "max_capacity": 5000, "current_workload": 900, "monthly_cost": 1100, "recovery_time_sec": 60, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_ag_portal", "organization_id": "org_aerogrid", "department_id": "dept_ag_dispatch", "name": "Dispatcher Console", "description": "Live fleet command UI for operations controllers.", "category": "application", "criticality": "high", "operational_status": "healthy", "max_capacity": 4500, "current_workload": 1600, "monthly_cost": 3100, "recovery_time_sec": 120, "metadata": {}, "provenance": "synthetic_demo", "confirmed": true }
+      ],
+      "dependencies": [
+        { "id": "dep_ag_01", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_ingest", "target_system_id": "sys_ag_broker", "dependency_type": "traffic_routing", "required": true, "strength": 0.9, "propagation_delay_sec": 5, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_ag_02", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_broker", "target_system_id": "sys_ag_spatialdb", "dependency_type": "data_replication", "required": true, "strength": 0.88, "propagation_delay_sec": 10, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_ag_03", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_spatialdb", "target_system_id": "sys_ag_router", "dependency_type": "synchronous_api", "required": true, "strength": 0.92, "propagation_delay_sec": 12, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_ag_04", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_weather", "target_system_id": "sys_ag_router", "dependency_type": "asynchronous_event", "required": false, "strength": 0.45, "propagation_delay_sec": 20, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_ag_05", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_router", "target_system_id": "sys_ag_dock", "dependency_type": "synchronous_api", "required": true, "strength": 0.8, "propagation_delay_sec": 18, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_ag_06", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_sso", "target_system_id": "sys_ag_portal", "dependency_type": "auth_gate", "required": true, "strength": 0.95, "propagation_delay_sec": 8, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_ag_07", "organization_id": "org_aerogrid", "source_system_id": "sys_ag_router", "target_system_id": "sys_ag_portal", "dependency_type": "synchronous_api", "required": true, "strength": 0.85, "propagation_delay_sec": 12, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true }
+      ],
+      "workflows": [
+        { "id": "wf_ag_dispatch", "organization_id": "org_aerogrid", "name": "Live Freight Corridor Dispatch", "description": "Ingests telemetry, updates geospatial corridor, and assigns fleet docks.", "criticality": "critical", "step_system_ids": ["sys_ag_ingest", "sys_ag_broker", "sys_ag_spatialdb", "sys_ag_router", "sys_ag_dock"], "revenue_impact_per_hour": 28000, "provenance": "synthetic_demo" }
+      ],
+      "demo_scenarios": [
+        {
+          "id": "demo_ag_spatial_outage",
+          "title": "Geospatial Store Outage",
+          "description": "Disable Geospatial Store for 120s and observe Fleet Dispatch impact.",
+          "command": {
+            "action_type": "disable_service",
+            "target_system_ids": ["sys_ag_spatialdb"],
+            "recovery_window_sec": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "org_github_recovery",
+      "name": "GitHub Service Recovery · October 2018 case study",
+      "slug": "github-service-recovery-oct-2018",
+      "industry": "Developer Platform (Independent Educational Case Study)",
+      "description": "Independent educational model examining metadata isolation, webhook delivery, GitHub Pages builds, and recovery queue policies from the October 21–22, 2018 incident.",
+      "is_demo": true,
+      "provenance": "synthetic_demo",
+      "departments": [
+        { "id": "dept_gh_core", "organization_id": "org_github_recovery", "name": "Metadata & Core Storage", "description": "MySQL metadata cluster consistency boundary (2018 observed scope).", "color_hex": "#A78BFA", "provenance": "synthetic_demo" },
+        { "id": "dept_gh_queues", "organization_id": "org_github_recovery", "name": "Async Recovery Queues", "description": "Paused webhook & Pages build queues during integrity stabilization.", "color_hex": "#F59E0B", "provenance": "synthetic_demo" },
+        { "id": "dept_gh_surface", "organization_id": "org_github_recovery", "name": "Public Status Components", "description": "Current public component names from githubstatus.com mapped to case-study flows.", "color_hex": "#38BDF8", "provenance": "synthetic_demo" }
+      ],
+      "systems": [
+        { "id": "sys_gh_metadata", "organization_id": "org_github_recovery", "department_id": "dept_gh_core", "name": "Metadata Service (MySQL Primary)", "description": "Website metadata cluster (issues, pull requests, comments) isolated to prevent split-brain data loss.", "category": "database", "criticality": "critical", "operational_status": "healthy", "max_capacity": 10000, "current_workload": 3500, "monthly_cost": 0, "recovery_time_sec": 1800, "metadata": { "input_provenance": "observed", "source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_gh_webhooks_q", "organization_id": "org_github_recovery", "department_id": "dept_gh_queues", "name": "Webhook Delivery Queue", "description": "Buffered repository event delivery queue paused during metadata isolation.", "category": "workflow", "criticality": "high", "operational_status": "healthy", "max_capacity": 1200, "current_workload": 300, "monthly_cost": 0, "recovery_time_sec": 1800, "metadata": { "input_provenance": "inferred", "illustrative_backlog": 45000 }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_gh_webhooks", "organization_id": "org_github_recovery", "department_id": "dept_gh_surface", "name": "Webhooks", "description": "Current public GitHub Status component name; webhook event delivery paused during the 2018 incident.", "category": "api", "criticality": "high", "operational_status": "healthy", "max_capacity": 1200, "current_workload": 300, "monthly_cost": 0, "recovery_time_sec": 900, "metadata": { "status_component_source": "https://www.githubstatus.com/", "incident_source": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_gh_pages_q", "organization_id": "org_github_recovery", "department_id": "dept_gh_queues", "name": "Pages Build Queue", "description": "Queued static site build jobs held while metadata stabilized.", "category": "workflow", "criticality": "medium", "operational_status": "healthy", "max_capacity": 1200, "current_workload": 80, "monthly_cost": 0, "recovery_time_sec": 1800, "metadata": { "input_provenance": "inferred", "illustrative_backlog": 12000 }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_gh_pages", "organization_id": "org_github_recovery", "department_id": "dept_gh_surface", "name": "GitHub Pages", "description": "Current public GitHub Status component name; site building and publishing disrupted during the 2018 incident.", "category": "application", "criticality": "medium", "operational_status": "healthy", "max_capacity": 1200, "current_workload": 80, "monthly_cost": 0, "recovery_time_sec": 900, "metadata": { "status_component_source": "https://www.githubstatus.com/", "incident_source": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/" }, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "sys_gh_git_ops", "organization_id": "org_github_recovery", "department_id": "dept_gh_surface", "name": "Git Operations", "description": "Current public GitHub Status component name; core Git repository data remained intact during the 2018 metadata incident.", "category": "infrastructure", "criticality": "critical", "operational_status": "healthy", "max_capacity": 10000, "current_workload": 2400, "monthly_cost": 0, "recovery_time_sec": 0, "metadata": { "status_component_source": "https://www.githubstatus.com/", "incident_note": "Core Git data remained unaffected per Oct 21 analysis." }, "provenance": "synthetic_demo", "confirmed": true }
+      ],
+      "dependencies": [
+        { "id": "dep_gh_01", "organization_id": "org_github_recovery", "source_system_id": "sys_gh_metadata", "target_system_id": "sys_gh_webhooks_q", "dependency_type": "data_replication", "required": true, "strength": 0.95, "propagation_delay_sec": 5, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_gh_02", "organization_id": "org_github_recovery", "source_system_id": "sys_gh_webhooks_q", "target_system_id": "sys_gh_webhooks", "dependency_type": "asynchronous_event", "required": true, "strength": 0.9, "propagation_delay_sec": 5, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_gh_03", "organization_id": "org_github_recovery", "source_system_id": "sys_gh_metadata", "target_system_id": "sys_gh_pages_q", "dependency_type": "data_replication", "required": true, "strength": 0.9, "propagation_delay_sec": 5, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true },
+        { "id": "dep_gh_04", "organization_id": "org_github_recovery", "source_system_id": "sys_gh_pages_q", "target_system_id": "sys_gh_pages", "dependency_type": "asynchronous_event", "required": true, "strength": 0.85, "propagation_delay_sec": 5, "fallback_system_id": null, "capacity_limit": null, "provenance": "synthetic_demo", "confirmed": true }
+      ],
+      "workflows": [
+        { "id": "wf_gh_webhooks", "organization_id": "org_github_recovery", "name": "Webhook Event Delivery", "description": "Delivers queued repository event callbacks once metadata integrity is verified.", "criticality": "high", "step_system_ids": ["sys_gh_metadata", "sys_gh_webhooks_q", "sys_gh_webhooks"], "revenue_impact_per_hour": 0, "provenance": "synthetic_demo" },
+        { "id": "wf_gh_pages", "organization_id": "org_github_recovery", "name": "GitHub Pages Build & Publish", "description": "Processes queued Pages build jobs and publishes static site deployments.", "criticality": "medium", "step_system_ids": ["sys_gh_metadata", "sys_gh_pages_q", "sys_gh_pages"], "revenue_impact_per_hour": 0, "provenance": "synthetic_demo" },
+        { "id": "wf_gh_git_ops", "organization_id": "org_github_recovery", "name": "Core Git Operations", "description": "Clone, pull, and push operations against intact Git repository storage.", "criticality": "critical", "step_system_ids": ["sys_gh_git_ops"], "revenue_impact_per_hour": 0, "provenance": "synthetic_demo" }
+      ],
+      "demo_scenarios": [
+        {
+          "id": "gh_policy_a_shared",
+          "title": "Policy A — Shared Recovery Budget (50/50)",
+          "description": "Resumes Webhook and Pages queues after a 30-min operator pause with an equal shared processing budget.",
+          "command": {
+            "action_type": "queue_recovery",
+            "target_system_ids": ["sys_gh_metadata"],
+            "queue_policy": {
+              "policy_id": "shared_budget",
+              "policy_label": "Policy A — Shared Equal Budget",
+              "horizon_min": 180,
+              "pause_duration_min": 30,
+              "total_capacity_per_min": 1200,
+              "priority_system_id": null,
+              "priority_share": 0.5,
+              "priority_duration_min": 0,
+              "queues": [
+                { "system_id": "sys_gh_webhooks_q", "downstream_system_id": "sys_gh_webhooks", "initial_backlog": 45000, "arrival_rate_per_min": 300, "input_provenance": "illustrative_assumption" },
+                { "system_id": "sys_gh_pages_q", "downstream_system_id": "sys_gh_pages", "initial_backlog": 12000, "arrival_rate_per_min": 80, "input_provenance": "illustrative_assumption" }
+              ]
+            },
+            "assumptions": [
+              "Observed (Oct 21 analysis): Metadata write isolation forced operators to pause webhook delivery and Pages builds to protect consistency.",
+              "Illustrative assumption: Normalized queue backlogs (45,000 webhook units; 12,000 Pages units) and 1,200 units/min shared processing budget."
+            ],
+            "missing_information": [
+              "Internal GitHub queue worker counts, exact per-minute arrival rates, and financial revenue metrics are unpublished."
+            ]
+          }
+        },
+        {
+          "id": "gh_policy_b_webhook_priority",
+          "title": "Policy B — Webhook Priority Window (95/5 -> Shared)",
+          "description": "Allocates 95% of recovery capacity to Webhook Delivery for 60 min before returning to shared processing.",
+          "command": {
+            "action_type": "queue_recovery",
+            "target_system_ids": ["sys_gh_metadata"],
+            "queue_policy": {
+              "policy_id": "priority_queue",
+              "policy_label": "Policy B — Webhook Priority Window",
+              "horizon_min": 180,
+              "pause_duration_min": 30,
+              "total_capacity_per_min": 1200,
+              "priority_system_id": "sys_gh_webhooks_q",
+              "priority_share": 0.95,
+              "priority_duration_min": 60,
+              "queues": [
+                { "system_id": "sys_gh_webhooks_q", "downstream_system_id": "sys_gh_webhooks", "initial_backlog": 45000, "arrival_rate_per_min": 300, "input_provenance": "illustrative_assumption" },
+                { "system_id": "sys_gh_pages_q", "downstream_system_id": "sys_gh_pages", "initial_backlog": 12000, "arrival_rate_per_min": 80, "input_provenance": "illustrative_assumption" }
+              ]
+            },
+            "assumptions": [
+              "Observed (Oct 21 analysis): Metadata write isolation forced operators to pause webhook delivery and Pages builds to protect consistency.",
+              "Illustrative assumption: Identical initial backlog, arrivals, and 1,200 units/min total budget as Policy A; 95% allocated to Webhooks for 60 min."
+            ],
+            "missing_information": [
+              "Internal GitHub queue worker counts, exact per-minute arrival rates, and financial revenue metrics are unpublished."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "case_studies": {
+    "github_2018": {
+      "organization_id": "org_github_recovery",
+      "title": "GitHub Service Recovery · October 2018 case study",
+      "classification": "Independent Educational Model",
+      "disclaimer": "Independent educational simulation grounded in public post-incident disclosures. Not affiliated with GitHub, Inc. Reported 24h 11m incident duration is preserved as historical context only; throughput and queue capacities are illustrative assumptions and financial cost is intentionally omitted.",
+      "historical_source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
+      "status_source_url": "https://www.githubstatus.com/",
+      "historical_observations": [
+        {
+          "id": "obs_partition",
+          "timestamp_utc": "2018-10-21 22:52 UTC",
+          "interval": "43 seconds",
+          "observation": "Routine 100G optical equipment maintenance caused a 43-second network partition between GitHub's US East Coast network hub and primary US East Coast data center.",
+          "provenance": "observed",
+          "source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        },
+        {
+          "id": "obs_failover",
+          "timestamp_utc": "2018-10-21 22:52–22:54 UTC",
+          "interval": "~2 minutes",
+          "observation": "Automated MySQL Orchestrator failed write traffic over to the US West Coast cluster while the US East cluster accepted un-replicated writes, producing divergent metadata.",
+          "provenance": "observed",
+          "source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        },
+        {
+          "id": "obs_pause",
+          "timestamp_utc": "2018-10-21 23:07 UTC onward",
+          "interval": "Majority of incident window",
+          "observation": "Operators prioritized metadata consistency over availability, holding webhook delivery and GitHub Pages builds paused while recovering MySQL clusters.",
+          "provenance": "observed",
+          "source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        },
+        {
+          "id": "obs_duration_context",
+          "timestamp_utc": "2018-10-21 22:52 UTC – 2018-10-22 23:03 UTC",
+          "interval": "24 hours 11 minutes (historical context only)",
+          "observation": "Total reported incident duration before millions of queued webhooks and tens of thousands of Pages builds drained. Core Git repository data remained unaffected. Model throughput is not tuned to reproduce 24h 11m.",
+          "provenance": "observed",
+          "source_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        }
+      ],
+      "current_status_components": {
+        "source_url": "https://www.githubstatus.com/",
+        "note": "Current public GitHub Status component names only — kept separate from October 2018 historical incident evidence.",
+        "components": ["Git Operations", "API Requests", "Webhooks", "GitHub Pages", "Actions", "Issues", "Pull Requests"]
+      },
+      "input_ledger": [
+        { "field": "Metadata write isolation & operator pauses on Webhooks / Pages", "value": "Modeled as operator pause at T+0", "provenance": "observed", "source": "github.blog Oct 21 analysis" },
+        { "field": "Core Git repository storage integrity", "value": "Unaffected reference component", "provenance": "observed", "source": "github.blog Oct 21 analysis" },
+        { "field": "Queue dependency coupling (Metadata -> Queues -> Delivery)", "value": "Required recovery ordering", "provenance": "inferred", "source": "Derived from reported pause sequence" },
+        { "field": "Initial backlog (Webhooks: 45,000 units; Pages: 12,000 units)", "value": "Normalized queue units", "provenance": "illustrative_assumption", "source": "Supplied for simulation (exact counts unpublished)" },
+        { "field": "Incoming work & total processing budget (1,200 units/min)", "value": "Editable simulation parameters", "provenance": "illustrative_assumption", "source": "Supplied for simulation (internal rates unpublished)" },
+        { "field": "Financial exposure / revenue loss", "value": "Unavailable (omitted)", "provenance": "unavailable", "source": "Not published by GitHub; never invented" }
+      ]
+    }
+  }
+}

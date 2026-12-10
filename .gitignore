@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Next.js / Build
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Local DB
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & Coverage
+*.log
+.coverage
+htmlcov/
+.pytest_cache/
+playwright-report/
+test-results/
+.DS_Store

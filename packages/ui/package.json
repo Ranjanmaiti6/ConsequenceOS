@@ -1,0 +1,9 @@
+{
+  "name": "@consequenceos/ui",
+  "version": "1.0.0",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "dependencies": {
+    "lucide-react": "^0.511.0"
+  }
+}
